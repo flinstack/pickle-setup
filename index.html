@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>피클 세팅 1장 요약 — 유튜브 8채널 · 375편을 굴리는 AI 팀 구조 | 플린스택</title>
+<meta name="description" content="유튜브 8채널 · 375편 · 118,822회를 굴리는 AI 팀 운영 구조를 오늘 첫 줄에 붙여넣을 수 있는 뼈대만 담은 무료 1장 요약. 1호기 총괄 구조, 4단계 위임 루프, 권한 3칸, 폴더 3개, 일일 루틴 5개, 실패 지뢰 3가지.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="피클 세팅 1장 요약 — 유튜브 8채널 · 375편을 굴리는 AI 팀 구조">
+<meta property="og:description" content="실측 2026-12-24 08:55 KST · 무료 배포본. 1호기 총괄 구조 · 4단계 위임 루프 · 권한 3칸 · 폴더 3개 · 루틴 5개 · 실패 지뢰 3가지.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#14263D">
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('picklesetup-theme');
+    if(!t){ t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+    document.documentElement.setAttribute('data-theme', t);
+  }catch(e){}
+})();
+</script>
+<style>
+/* ===== Flinstack CI (2026-12-22 report palette) =====
+   NAVY #14263D · STEEL #2E5E8C · GOLD #C5A059 · SLATE #4A5B70
+   BG #F3F6FA · CARD #FFFFFF · BORDER #E2E8F0 · TEXT #1E293B
+   모바일 우선 · 외부 CDN/폰트/이미지 0개 (단독 index.html) */
+:root{
+  --navy:#14263D; --steel:#2E5E8C; --steel-soft:#E8F0F8; --gold:#C5A059; --gold-soft:#F7EEDC;
+  --slate:#4A5B70; --muted:#5B6B7C; --bg:#F3F6FA; --card:#FFFFFF; --card-soft:#F8FAFC;
+  --text:#1E293B; --border:#E2E8F0; --border-strong:#CBD5E1;
+  --ok:#1E6B4F; --ok-bg:#EAF5EF; --warn:#9B2C2C; --warn-bg:#FBEEEE;
+  --header-bg:rgba(255,255,255,.92);
+  --shadow:0 1px 2px rgba(20,38,61,.06);
+  --shadow-md:0 8px 24px rgba(20,38,61,.08);
+  --radius:14px;
+}
+html[data-theme="dark"]{
+  --navy:#E8EEF5; --steel:#7FA9CF; --steel-soft:#1C2F45; --gold:#D2B072; --gold-soft:#33291A;
+  --slate:#B5C2D0; --muted:#A3B1C2; --bg:#0E1A29; --card:#152538; --card-soft:#1A2C42;
+  --text:#E8EEF5; --border:#25394F; --border-strong:#34506C;
+  --ok:#7AD3AA; --ok-bg:#123227; --warn:#F0A0A0; --warn-bg:#3A1D1D;
+  --header-bg:rgba(14,26,41,.92);
+  --shadow:none; --shadow-md:0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.72;word-break:keep-all;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:var(--steel);text-decoration:underline;text-underline-offset:2px}
+a:hover{color:var(--navy)}
+html[data-theme="dark"] a:hover{color:var(--text)}
+:focus-visible{outline:2px solid var(--steel);outline-offset:2px;border-radius:4px}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:8px 14px;z-index:100}
+.skip:focus{left:12px;top:12px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--steel-soft);color:var(--navy);padding:1px 5px;border-radius:5px}
+
+/* ===== Header ===== */
+.site-header{position:sticky;top:0;z-index:30;background:var(--header-bg);border-bottom:1px solid var(--border);backdrop-filter:saturate(1.2) blur(6px)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;min-height:56px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);min-width:0}
+.brand-mark{display:inline-grid;grid-template-columns:repeat(3,5px);gap:3px;align-items:end;width:23px;height:22px;flex:0 0 auto}
+.brand-mark i{display:block;border-radius:1px;background:var(--steel)}
+.brand-mark i:nth-child(1){height:14px;background:var(--slate)}
+.brand-mark i:nth-child(2){height:22px;background:var(--steel)}
+.brand-mark i:nth-child(3){height:9px;background:var(--gold)}
+.brand-name{font-weight:800;font-size:1rem;letter-spacing:-.01em;white-space:nowrap}
+.brand-sub{font-size:.76rem;color:var(--muted);padding-left:10px;border-left:1px solid var(--border-strong);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:560px){.brand-sub{display:none}}
+.theme-btn{appearance:none;border:1px solid var(--border-strong);background:var(--card);color:var(--text);font:inherit;font-size:.8rem;font-weight:600;padding:7px 11px;border-radius:8px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+.theme-btn:hover{border-color:var(--steel)}
+
+/* ===== Hero ===== */
+.hero{background:linear-gradient(160deg,#14263D 0%,#1E3C5E 100%);color:#F3F6FA;padding:38px 0 30px;border-bottom:3px solid var(--gold)}
+html[data-theme="dark"] .hero{background:linear-gradient(160deg,#0B1521 0%,#152C45 100%)}
+.hero .eyebrow{margin:0 0 10px;font-size:.76rem;font-weight:700;letter-spacing:.08em;color:#E0BC7A;text-transform:uppercase}
+.hero h1{margin:0 0 6px;font-size:clamp(1.6rem,5.4vw,2.4rem);line-height:1.28;font-weight:800;letter-spacing:-.02em;color:#fff}
+.hero .sub{margin:0 0 16px;font-size:clamp(1rem,3.4vw,1.28rem);font-weight:700;color:#E0BC7A;line-height:1.45}
+.hero .lead{margin:0 0 14px;font-size:.98rem;color:#D7E1EC;max-width:700px}
+.hero .lead strong{color:#fff}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.meta-chip{display:inline-block;font-size:.76rem;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid rgba(224,188,122,.4);background:rgba(255,255,255,.06);color:#E7EEF6}
+.hero .note{margin:0;font-size:.86rem;color:#C9D6E4;border-left:3px solid var(--gold);padding:2px 0 2px 12px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;font-size:.8rem;font-weight:600;color:#E7EEF6;text-decoration:none;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05)}
+.toc a:hover{border-color:#E0BC7A;color:#fff}
+
+/* ===== Sections ===== */
+main{padding:6px 0 10px}
+.section{padding:26px 0 6px}
+.section-head{display:flex;align-items:flex-start;gap:12px;margin:0 0 12px}
+.sec-no{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;background:var(--navy);color:#fff;font-weight:800;font-size:.95rem;margin-top:2px}
+html[data-theme="dark"] .sec-no{background:var(--steel);color:#0E1A29}
+.section h2{margin:0;font-size:clamp(1.18rem,3.6vw,1.5rem);line-height:1.35;font-weight:800;letter-spacing:-.01em;color:var(--navy)}
+.section p{margin:0 0 12px;color:var(--slate)}
+.section p strong{color:var(--text)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 16px 6px;box-shadow:var(--shadow);margin:0 0 14px}
+.card p:last-child{margin-bottom:10px}
+.callout{border-left:4px solid var(--gold);background:var(--card);border-radius:10px;padding:12px 14px;margin:0 0 14px;color:var(--slate);font-size:.92rem}
+.callout strong{color:var(--navy)}
+
+/* ===== Tables (mobile-first stack) ===== */
+.tbl{width:100%;border-collapse:collapse;margin:0 0 14px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;font-size:.9rem;box-shadow:var(--shadow)}
+.tbl th{background:var(--navy);color:#fff;text-align:left;font-size:.78rem;font-weight:700;letter-spacing:.03em;padding:10px 12px;vertical-align:bottom}
+html[data-theme="dark"] .tbl th{background:var(--steel);color:#0E1A29}
+.tbl td{padding:10px 12px;border-top:1px solid var(--border);vertical-align:top;color:var(--slate)}
+.tbl tr:first-child td{border-top:none}
+.tbl td.key{font-weight:800;color:var(--navy);font-size:.94rem}
+.tbl td b{color:var(--text)}
+@media(max-width:700px){
+  .tbl{border:none;background:transparent;box-shadow:none;border-radius:0}
+  .tbl thead{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{background:var(--card);border:1px solid var(--border);border-radius:12px;margin:0 0 10px;padding:8px 0 6px;box-shadow:var(--shadow)}
+  .tbl td{border:none;padding:4px 14px;display:block}
+  .tbl td::before{content:attr(data-label);display:block;font-size:.72rem;font-weight:700;letter-spacing:.04em;color:var(--muted);line-height:1.5}
+  .tbl td.key{padding:4px 14px 8px;font-size:1rem;border-bottom:1px dashed var(--border);margin-bottom:4px}
+  .tbl td.key::before{display:none}
+  .tbl tr:first-child td{border-top:none}
+}
+.chip-no{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--gold-soft);color:#7A5A1E;font-weight:800;font-size:.76rem;margin-right:6px}
+html[data-theme="dark"] .chip-no{color:#E0BC7A}
+
+/* ===== Org chart ===== */
+.org{margin:0 0 16px}
+.org-node{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--steel);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+.org-node b{display:block;font-size:1rem;color:var(--navy);font-weight:800}
+.org-node span{display:block;font-size:.86rem;color:var(--slate)}
+.org-node.owner{border-left-color:var(--gold)}
+.org-node.lead{border-left-color:var(--navy)}
+html[data-theme="dark"] .org-node.lead{border-left-color:var(--steel)}
+.org-arrow{text-align:center;font-size:.8rem;font-weight:700;color:var(--gold);padding:6px 0;letter-spacing:.02em}
+.org-arrow::before{content:"↓ "}
+.org-team{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.org-team li{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px 11px;box-shadow:var(--shadow)}
+.org-team b{display:block;font-size:.88rem;color:var(--navy);font-weight:800}
+.org-team span{display:block;font-size:.78rem;color:var(--muted)}
+@media(max-width:560px){.org-team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== Permission 3 cards ===== */
+.perm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.perm-card{border-radius:12px;padding:12px 13px;border:1px solid var(--border);background:var(--card);box-shadow:var(--shadow)}
+.perm-card h3{margin:0 0 4px;font-size:.92rem;font-weight:800}
+.perm-card p{margin:0;font-size:.82rem;color:var(--slate)}
+.perm-card.go{border-top:3px solid var(--ok);background:var(--ok-bg)}
+.perm-card.go h3{color:var(--ok)}
+.perm-card.ask{border-top:3px solid var(--gold);background:var(--gold-soft)}
+.perm-card.ask h3{color:#7A5A1E}
+html[data-theme="dark"] .perm-card.ask h3{color:#E0BC7A}
+.perm-card.no{border-top:3px solid var(--warn);background:var(--warn-bg)}
+.perm-card.no h3{color:var(--warn)}
+@media(max-width:560px){.perm{grid-template-columns:1fr}}
+
+/* ===== Rules list ===== */
+.rules{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.rules li{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:.9rem;color:var(--slate)}
+.rules li b{color:var(--navy)}
+.bullets{margin:0 0 14px;padding-left:20px;color:var(--slate);font-size:.92rem}
+.bullets li{margin:4px 0}
+
+/* ===== Next steps ===== */
+.steps{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.step{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+.step-no{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--gold-soft);color:#7A5A1E;font-weight:800;font-size:.85rem;margin-top:2px}
+html[data-theme="dark"] .step-no{color:#E0BC7A}
+.step h3{margin:0 0 2px;font-size:.96rem;font-weight:800;color:var(--navy)}
+.step p{margin:0;font-size:.86rem;color:var(--slate)}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--steel-soft);color:var(--steel);margin-left:6px;vertical-align:middle}
+.badge.pending{background:var(--gold-soft);color:#7A5A1E}
+html[data-theme="dark"] .badge.pending{color:#E0BC7A}
+
+/* ===== CTA ===== */
+.cta{background:linear-gradient(160deg,#14263D 0%,#1E3C5E 100%);color:#fff;border-radius:var(--radius);padding:20px 18px;margin:18px 0 8px;text-align:center;border:1px solid var(--navy)}
+.cta p{margin:0 0 6px;color:#E7EEF6;font-size:.94rem}
+.cta .kw{display:inline-block;font-weight:800;font-size:1.3rem;color:#E0BC7A;letter-spacing:.02em;margin:0 2px}
+.cta small{display:block;color:#B9C9DA;font-size:.8rem;margin-top:6px}
+
+/* ===== Footer ===== */
+.site-footer{margin-top:26px;border-top:1px solid var(--border);padding:20px 0 30px;font-size:.8rem;color:var(--muted)}
+.site-footer p{margin:0 0 8px;color:var(--muted)}
+.site-footer .brand-line{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--navy);font-size:.9rem;margin-bottom:8px}
+.site-footer .disc{border-left:3px solid var(--gold);padding-left:12px;color:var(--slate)}
+.copy-btn{appearance:none;border:1px solid var(--border-strong);background:var(--card);color:var(--text);font:inherit;font-size:.76rem;font-weight:600;padding:5px 10px;border-radius:8px;cursor:pointer}
+.copy-btn:hover{border-color:var(--steel)}
+.diagram{background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:12px 14px;overflow-x:auto;margin:0 0 12px}
+.diagram pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;line-height:1.6;color:var(--text);white-space:pre}
+@media print{.site-header,.theme-btn,.toc,.copy-btn{display:none}body{background:#fff}.hero{background:#14263D!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="플린스택 피클 세팅 1장 요약 홈">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-name">플린스택</span>
+      <span class="brand-sub">피클 세팅 1장 요약</span>
+    </a>
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="다크 모드로 전환">다크 모드</button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">무료 배포본 · 실측 2026-12-24 08:55 KST</p>
+    <h1>피클 세팅 1장 요약</h1>
+    <p class="sub">유튜브 8채널 · 375편 · 118,822회를 굴리는 AI 팀 구조</p>
+    <p class="lead"><strong>30일 전에는 채팅창 하나였습니다.</strong> 지금은 8개 채널에 375편이 올라가 있고, 누적 118,822회가 쌓였습니다. 그 일을 밤새 돌린 건 사람이 아니라 <strong>세팅</strong>입니다.</p>
+    <div class="meta-row">
+      <span class="meta-chip">실측 기준 2026-12-24 08:55 KST</span>
+      <span class="meta-chip">출처: 2026-12-24 10:00 일일경영보고서 · FS-RPT-2026-1224-01</span>
+      <span class="meta-chip">유료 자료의 맛보기 아님 · 뼈대만</span>
+    </div>
+    <p class="note">댓글 키워드 <strong>“세팅”</strong> 으로 받는 1장 요약. 유료 자료의 목차·맛보기가 아니라, 오늘 첫 줄에 그대로 붙여넣을 수 있는 뼈대만 담았습니다.</p>
+    <nav aria-label="목차">
+      <ul class="toc">
+        <li><a href="#sec0">0. 날것의 숫자</a></li>
+        <li><a href="#sec1">1. 총괄 구조</a></li>
+        <li><a href="#sec2">2. 폴더 3개</a></li>
+        <li><a href="#sec3">3. 루틴 5개</a></li>
+        <li><a href="#sec4">4. 실패 지뢰 3</a></li>
+        <li><a href="#sec5">5. 다음 한 걸음</a></li>
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<main id="main">
+  <section class="section" id="sec0" aria-labelledby="t0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="sec-no" aria-hidden="true">0</span>
+        <h2 id="t0">먼저, 날것의 숫자</h2>
+      </div>
+      <table class="tbl">
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">실측 (2026-12-24 08:55 KST)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="key" data-label="항목">유튜브</td><td data-label="실측"><b>8채널 · 375편 · 구독 76명 · 누적 조회 118,822회</b></td></tr>
+          <tr><td class="key" data-label="항목">블로그스팟</td><td data-label="실측">39편</td></tr>
+          <tr><td class="key" data-label="항목">텔레그램 특가</td><td data-label="실측">누적 859건+</td></tr>
+          <tr><td class="key" data-label="항목">링크프라이스</td><td data-label="실측">12월 누적 2,185클릭 · 예상 커미션 318원</td></tr>
+          <tr><td class="key" data-label="항목">확정 수입</td><td data-label="실측"><b>0원</b></td></tr>
+          <tr><td class="key" data-label="항목">확정 지출</td><td data-label="실측">16,000원 (Suno Pro 1개월)</td></tr>
+          <tr><td class="key" data-label="항목">순손익</td><td data-label="실측"><b>−16,000원</b></td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        수익이 난 구조가 아닙니다. <strong>8채널에 375편을 굴려 11.8만 조회를 쌓은 구조</strong>입니다. 이 장은 그 구조를 옮기는 방법만 다룹니다. 수익 보장은 없습니다.
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sec1" aria-labelledby="t1">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="sec-no" aria-hidden="true">1</span>
+        <h2 id="t1">1호기 단일 총괄 구조 — “비서 한 명에게 다 맡기지 않는다”</h2>
+      </div>
+      <p>총괄 1명이 <strong>지시 · 분배 · 검수</strong>를 맡고, 실행 손발은 <strong>매뉴얼 범위 안에서만</strong> 움직입니다. 보고 창구는 총괄 하나로 좁힙니다.</p>
+
+      <div class="org" role="img" aria-label="조직도: 사장님이 승인과 전략 결정만 하고, 보고는 총괄 1호기 한 곳으로 모입니다. 총괄 1호기는 기획·분배·검수·정본 수치·매뉴얼 패치를 맡고, 아래에 실행 2호기, 검수 A, 검수 B, 실행 C, 실행 D, 검수 E가 있습니다.">
+        <div class="org-node owner"><b>사장님</b><span>승인 · 전략 결정만 (돈 · 계정 · 약관 · 공개 판매)</span></div>
+        <div class="org-arrow">보고는 총괄 1호기 한 곳으로</div>
+        <div class="org-node lead"><b>총괄 1호기</b><span>기획 · 분배 · 검수 · 정본 수치 · 매뉴얼 패치</span></div>
+        <ul class="org-team">
+          <li><b>실행 2호기</b><span>제작 · 발행</span></li>
+          <li><b>검수 A</b><span>표기 · 법규 · 카피</span></li>
+          <li><b>검수 B</b><span>손익 · KPI 실측</span></li>
+          <li><b>실행 C</b><span>소셜 · 릴스</span></li>
+          <li><b>실행 D</b><span>막힌 곳 로컬 실행</span></li>
+          <li><b>검수 E</b><span>교차 검증</span></li>
+        </ul>
+      </div>
+
+      <p><strong>4단계 위임 루프</strong> — 지시할 때마다 이 4칸을 채웁니다.</p>
+      <table class="tbl">
+        <thead>
+          <tr><th scope="col">단계</th><th scope="col">하는 일</th><th scope="col">남는 것</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="key" data-label="단계"><span class="chip-no">①</span>지시</td>
+            <td data-label="하는 일">지시를 작업 카드로 바꾼다 — 목적 · 입력 · 완료 기준 · 마감</td>
+            <td data-label="남는 것">지시서 1장</td>
+          </tr>
+          <tr>
+            <td class="key" data-label="단계"><span class="chip-no">②</span>분배</td>
+            <td data-label="하는 일">실행 손발에 나눠 맡긴다. 총괄은 검수에 집중</td>
+            <td data-label="남는 것">배분표</td>
+          </tr>
+          <tr>
+            <td class="key" data-label="단계"><span class="chip-no">③</span>실행</td>
+            <td data-label="하는 일">매뉴얼 범위 안에서만. 결과만 회신하고 <b>정본 수치는 못 바꾼다</b></td>
+            <td data-label="남는 것">결과물</td>
+          </tr>
+          <tr>
+            <td class="key" data-label="단계"><span class="chip-no">④</span>검증 · 패치</td>
+            <td data-label="하는 일">체크리스트 통과 후 게시. 오류는 매뉴얼을 고친다</td>
+            <td data-label="남는 것">검수 기록</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><strong>권한은 3칸</strong> — 채팅 첫 줄에 박아 둡니다.</p>
+      <div class="perm">
+        <div class="perm-card go"><h3>알아서</h3><p>조회 · 초안 · 정리</p></div>
+        <div class="perm-card ask"><h3>허락</h3><p>결제 · 외부 발송 · 계정 변경 · 공개 판매 · 약관</p></div>
+        <div class="perm-card no"><h3>금지</h3><p>비밀번호 · 카드번호 · 인증번호</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sec2" aria-labelledby="t2">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="sec-no" aria-hidden="true">2</span>
+        <h2 id="t2">필수 폴더 3개 — 작업실은 이 3칸이면 끝</h2>
+      </div>
+      <table class="tbl">
+        <thead>
+          <tr><th scope="col">폴더</th><th scope="col">한 줄 역할</th><th scope="col">넣는 것</th><th scope="col">넣지 않는 것</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="key" data-label="폴더"><code>work/</code> 정본함</td>
+            <td data-label="역할">모든 지시의 기준</td>
+            <td data-label="넣는 것">SOP 1장 · 템플릿 · 보고서 양식</td>
+            <td data-label="넣지 않는 것">비밀번호 · 토큰</td>
+          </tr>
+          <tr>
+            <td class="key" data-label="폴더"><code>scheduled-actions/</code> 루틴함</td>
+            <td data-label="역할">예약 작업 1개 = 폴더 1개</td>
+            <td data-label="넣는 것"><code>action.md</code>(무엇을 · 언제 · 어디에) · <code>notes.md</code></td>
+            <td data-label="넣지 않는 것">결과물 원본</td>
+          </tr>
+          <tr>
+            <td class="key" data-label="폴더"><code>handoffs/</code> 위임함</td>
+            <td data-label="역할">배경 작업 1건 = 폴더 1개</td>
+            <td data-label="넣는 것"><code>plan.md</code>(지시서) · <code>log.md</code>(진행 기록)</td>
+            <td data-label="넣지 않는 것">지시서 없는 결론</td>
+          </tr>
+        </tbody>
+      </table>
+      <ul class="rules">
+        <li><b>규칙 1 — 정본은 한 벌만.</b> 채팅에서 고치지 말고 문서를 고칩니다.</li>
+        <li><b>규칙 2 — <code>memory/</code>(AI가 스스로 쌓는 기억)는 사람이 손댈 칸이 아닙니다.</b> 읽기만 합니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="sec3" aria-labelledby="t3">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="sec-no" aria-hidden="true">3</span>
+        <h2 id="t3">일일 자동 루틴 5개 — 시각은 KST</h2>
+      </div>
+      <table class="tbl">
+        <thead>
+          <tr><th scope="col">#</th><th scope="col">루틴</th><th scope="col">시각</th><th scope="col">하는 일</th><th scope="col">남는 것</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="key" data-label="#"><span class="chip-no">1</span>아침 브리핑</td>
+            <td data-label="시각">08:57</td>
+            <td data-label="하는 일">날씨 · 오늘 일정 · 대기 안건 3줄. 메일함은 안 연다</td>
+            <td data-label="남는 것">메시지 1개</td>
+          </tr>
+          <tr>
+            <td class="key" data-label="#"><span class="chip-no">2</span>아이디어 회의</td>
+            <td data-label="시각">09:00</td>
+            <td data-label="하는 일">지금 자산과 겹치지 않는 새 아이디어 1개</td>
+            <td data-label="남는 것">제안 1건</td>
+          </tr>
+          <tr>
+            <td class="key" data-label="#"><span class="chip-no">3</span>일일 보고서</td>
+            <td data-label="시각">10:00</td>
+            <td data-label="하는 일">전일 실적 취합, 수치 1회 대조, 1쪽 요약</td>
+            <td data-label="남는 것">보고서 1부</td>
+          </tr>
+          <tr>
+            <td class="key" data-label="#"><span class="chip-no">4</span>성과 대시보드</td>
+            <td data-label="시각">20:45</td>
+            <td data-label="하는 일">클릭 · 주문 · 예상 커미션 갱신. 변동 없으면 조용히</td>
+            <td data-label="남는 것">지표 갱신</td>
+          </tr>
+          <tr>
+            <td class="key" data-label="#"><span class="chip-no">5</span>야간 아이디어 토론</td>
+            <td data-label="시각">00:00~06:00</td>
+            <td data-label="하는 일">5번 제출 → 30분 뒤 의견 → 06:00 결론 1개</td>
+            <td data-label="남는 것">결론 1개</td>
+          </tr>
+        </tbody>
+      </table>
+      <ul class="bullets">
+        <li>(선택) <strong>소통채널 5분 점검</strong> — 새 메시지에만 회신, 없으면 조용히.</li>
+        <li><strong>한도 규칙</strong>: 일일 사용량 한도(매일 04:00 초기화) 안에 들어오게 시간을 흩어 놓습니다. 30분마다 돌리면 한도부터 녹습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="sec4" aria-labelledby="t4">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="sec-no" aria-hidden="true">4</span>
+        <h2 id="t4">실패 지뢰 3가지 — 우리가 밟고 고친 것</h2>
+      </div>
+      <table class="tbl">
+        <thead>
+          <tr><th scope="col">지뢰</th><th scope="col">증상</th><th scope="col">처방</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="key" data-label="지뢰"><span class="chip-no">①</span>권한 경계 없이 “알아서 해”</td>
+            <td data-label="증상">되돌리기 어려운 일까지 손대면 계정 · 결제 사고</td>
+            <td data-label="처방">첫 줄에 <b>3칸 규칙</b>. 결제 · 약관 · 계정 변경 · 외부 발송 · 공개 판매는 허락</td>
+          </tr>
+          <tr>
+            <td class="key" data-label="지뢰"><span class="chip-no">②</span>채팅으로만 지시하고 문서로 안 남김</td>
+            <td data-label="증상">같은 지적을 두 번 받는다 — “예전에 말했는데 왜 반영이 안 됐냐”</td>
+            <td data-label="처방"><b>정본 SOP 1장</b> + 오류는 채팅이 아니라 매뉴얼 패치 4단계(감지 → 원인 위치 → 즉시 패치 → 환류)</td>
+          </tr>
+          <tr>
+            <td class="key" data-label="지뢰"><span class="chip-no">③</span>한도 무시한 루틴 폭주</td>
+            <td data-label="증상">30분마다 예약 → 한도 소진 → 그날 편성이 빈다. <b>지나간 회차는 자동으로 돌아오지 않는다</b></td>
+            <td data-label="처방">루틴은 하루 2~5회. 04:00 리셋에 맞춰 배치. 밀린 회차는 모아서 재개</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="sec5" aria-labelledby="t5">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="sec-no" aria-hidden="true">5</span>
+        <h2 id="t5">다음 한 걸음</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-no" aria-hidden="true">1</span>
+          <div>
+            <h3><a href="https://flinstack.github.io/ai-tools/">AI 툴 10종 실전 비교</a> <span class="badge">무료 · 바로 보기</span></h3>
+            <p>쓰는 도구의 무료 범위 · 유료 시작가 · 추천 대상 → https://flinstack.github.io/ai-tools/</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-no" aria-hidden="true">2</span>
+          <div>
+            <h3>주간 실측 편지 <span class="badge pending">준비 중</span></h3>
+            <p>매주 실측 숫자와 세팅 변경 1가지 — 뉴스레터 구독 링크 개설 후 공개</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-no" aria-hidden="true">3</span>
+          <div>
+            <h3>운영 SOP · 구조팩 <span class="badge pending">크몽 상품 A · 승인 후</span></h3>
+            <p>이 1장의 전체 판 (SOP · 폴더 템플릿 · 루틴 5종 · QA · 30일 로드맵)</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-no" aria-hidden="true">4</span>
+          <div>
+            <h3>1:1 초기 세팅 대행 <span class="badge pending">크몽 상품 B · 승인 후</span></h3>
+            <p>사장님 사업에 맞춰 90분 세션으로 직접 세팅</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="cta">
+        <p>댓글에 <span class="kw">“세팅”</span> 을 남기면 이 1장을 보내드립니다.</p>
+        <small>키워드: 세팅 · 무료 1장 요약 · 실측 2026-12-24 08:55 KST</small>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="brand-line">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      플린스택 · 피클 세팅 1장 요약
+    </div>
+    <p class="disc">본 문서는 피클(Pickle) 운영사와 제휴 · 후원 관계가 없는 독립 운영 기록입니다. 수치는 2026-12-24 08:55 KST 기준 실측 집계이며 개인의 결과는 다릅니다. 투자 · 법률 · 세무 조언이나 수익 보장이 아닙니다. © 2026 Flinstack. 무단 재배포 금지.</p>
+    <p><a href="https://flinstack.github.io/ai-tools/">← AI 툴 10종 실전 비교로 돌아가기</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  function label(){
+    var dark = root.getAttribute('data-theme') === 'dark';
+    if(toggle){ toggle.textContent = dark ? '라이트 모드' : '다크 모드'; toggle.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환'); }
+  }
+  if(toggle){
+    toggle.addEventListener('click', function(){
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try{ localStorage.setItem('picklesetup-theme', next); }catch(e){}
+      label();
+    });
+  }
+  label();
+})();
+</script>
+</body>
+</html>
